@@ -5,7 +5,6 @@ roygbv <- "roygbv" |> strsplit(split = "") |> unlist()
 input <- match(input, roygbv) - 1
 
 dists <- diff(input)
-neg_inds <- which(dists < 0)
-dists[which(dists == 0)] <- 6
-dists[neg_inds] <- dists[neg_inds] %% 6
+non_pos <- which(dists <= 0)
+dists[non_pos] <- ((dists[non_pos] - 1) %% 6) + 1
 p1_total <- (sum(dists) + input[1]) |> print()
