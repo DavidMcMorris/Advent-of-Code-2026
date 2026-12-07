@@ -16,21 +16,15 @@ p1_total <- (sum(p1_dists) + input[1]) |> print()
 in_tab <- table(input)
 in_tab <- data.frame(val = as.numeric(names(in_tab)), freq = as.numeric(in_tab))
 
-r <- 1
 p2_dist_mat <- NULL
 while (nrow(in_tab > 1)) {
   p2_dists <- dist_mod(in_tab$val)
   ind <- which(p2_dists == max(p2_dists))
-  if (r == 1) {
-    p2_dist_mat <- rbind(p2_dist_mat, c(p2_dists[ind], in_tab[ind, 2]))
-  } else {
-    p2_dist_mat <- rbind(p2_dist_mat, c(p2_dists[ind], 1))
-    p2_dist_mat <- rbind(p2_dist_mat, c(6, (in_tab[ind, 2]) - 1))
-  }
+  add_on <- rbind(c(p2_dists[ind], 1), c(6, (in_tab[ind, 2]) - 1))
+  p2_dist_mat <- rbind(p2_dist_mat, add_on)
   num <- in_tab[ind, 1]
   in_tab <- in_tab[-ind, ]
   in_tab$val <- in_tab$val - num
-  r <- r + 1
 }
 
 p2_total <- apply(p2_dist_mat, 1, prod) |> sum() |> print()
