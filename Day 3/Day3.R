@@ -27,8 +27,7 @@ square_finder <- function(r, c) {
 
 rotated_square_finder <- function(r, c) {
   squares <- 0
-  trees <- all_trees[all_trees[, 2] < c & all_trees[, 1] > r, ]
-  trees <- rbind(trees, c(0, 0))
+  trees <- all_trees[all_trees[, 2] < c & all_trees[, 1] > r, , drop = FALSE]
   for (i in seq_len(nrow(trees))){
     dr <- trees[i, 1] - r
     dc <- c - trees[i, 2]
